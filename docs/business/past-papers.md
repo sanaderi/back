@@ -387,8 +387,9 @@ multiplier: question paper, Word file, mark scheme = the paper's PriceMultiplier
 
 - **Base price** (`CurriculumDocumentTypes.BasePrice`, 0-100000, 0 is free). The migration `AddDocumentTypeBasePrice`
   set each type's to today's price of the format its files are in (PDF for `qp` and `ms`, Word for `qpw`, an extra file
-  type's most common format), so prices didn't change: on the test environment every paid kind had a single format
-  (983 papers, 2158 files). A type with no base price still uses the file format's from `PastPaperFilePrices` (gama-api's
+  type's most common format). On production (2026-11-29, about 86,000 files) that changes 37 files, all cheaper, which
+  was accepted: 2 Word mark schemes and 35 Word solved papers go from the Word base (100) to the PDF one (50). Every other
+  paid kind has a single format, and the mixed extra file types (audio, inserts...) are free (multiplier 0) either way. A type with no base price still uses the file format's from `PastPaperFilePrices` (gama-api's
   `files_price`, copied 2026-11-15: pdf 50, doc/docx 100, mp3 30); that list has no admin screen since 2026-11-29.
 - **Pages:** a question paper and its Word file by the question's pages, a mark scheme by its own, an extra file by its
   `Length`.
